@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>iOS IPA 2.0 Update Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="logo">IPA</div>
+      <div><p class="eyebrow">IPA ARCHIVE TOOL</p><h1>iOS 2.0 Update Converter</h1></div>
+    </header>
+
+    <section class="panel">
+      <p class="intro">Upload an IPA archive, update its app version metadata, and download a repackaged IPA.</p>
+      <label class="dropzone" id="dropzone" for="ipaFile">
+        <span class="upload-icon">↑</span>
+        <strong>Choose an IPA file</strong>
+        <span>or drag and drop it here</span>
+        <small> .ipa files only · Processing happens in your browser</small>
+        <input id="ipaFile" type="file" accept=".ipa,application/octet-stream">
+      </label>
+
+      <div id="fileInfo" class="file-info hidden"></div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="version">New app version</label>
+          <input id="version" type="text" value="2.0" placeholder="2.0" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="build">Build number (optional)</label>
+          <input id="build" type="text" placeholder="Leave blank to keep current" autocomplete="off">
+        </div>
+      </div>
+
+      <button id="convertBtn" disabled>Update IPA and prepare download</button>
+      <div id="status" class="status" role="status" aria-live="polite">Select an IPA file to begin.</div>
+      <a id="download" class="download hidden">Download updated IPA</a>
+    </section>
+
+    <section class="notice">
+      <h2>Important signing information</h2>
+      <p>This tool edits <code>CFBundleShortVersionString</code> and, optionally, <code>CFBundleVersion</code> in an XML-format <code>Info.plist</code>, then repackages the archive. It does not rebuild the app, change its executable, or sign the IPA.</p>
+      <p>Changing files inside an IPA invalidates its existing code signature. The downloaded file is an archive for inspection or further development—not an install-ready, signed update. Rebuild and sign it with the original app project and an authorized Apple signing identity.</p>
+      <p>Binary-format property lists are not supported by this lightweight browser edition. No file is uploaded to a server.</p>
+    </section>
+    <footer>GitHub Pages + GitHub Codespaces ready · Client-side processing</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
